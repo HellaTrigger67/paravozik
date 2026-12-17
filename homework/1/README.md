@@ -87,52 +87,80 @@ $$
 $$
 
 ## 4. Упростить выражения
+# Упрощение логического выражения
 
-В варианте даны выражения № 4 и № 5. Упростим каждое с помощью таблицы истинности.
-
-### Выражение № 4
-
-Дано:
+## Дано
 
 $$
-F_4=\neg(B\lor A)\land(B\lor A)\land\neg B
+F=(\overline{B}\vee A)\land(B\vee A)\land\overline{B}
 $$
 
-### Таблица истинности
+## Решение
 
-| A | B | $B\lor A$ | $\neg(B\lor A)$ | $\neg B$ | $F_4$ |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 1 | 1 | **0** |
-| 0 | 1 | 1 | 0 | 0 | **0** |
-| 1 | 0 | 1 | 0 | 1 | **0** |
-| 1 | 1 | 1 | 0 | 0 | **0** |
-
-Во всех строках значение функции равно 0.
-
-
-
-### Выражение № 5
-
-Дано:
+Сначала раскроем скобки:
 
 $$
-F_5=((\neg X\leftrightarrow\neg Y)\lor(X\land\neg X))\lor(X\to Y)
+F=(A\vee(\overline{B}\land B))\land\overline{B}
 $$
 
-### Таблица истинности
+Так как \(B\) и \(\overline{B}\) дают 0:
 
-| X | Y | $\neg X$ | $\neg Y$ | $\neg X\leftrightarrow\neg Y$ | $X\land\neg X$ | $X\to Y$ | $F_5$ |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 1 | 1 | 1 | 0 | 1 | **1** |
-| 0 | 1 | 1 | 0 | 0 | 0 | 1 | **1** |
-| 1 | 0 | 0 | 1 | 0 | 0 | 0 | **0** |
-| 1 | 1 | 0 | 0 | 1 | 0 | 1 | **1** |
+$$
+F=(A\vee 0)\land\overline{B}
+$$
+
+Убираем 0:
+
+$$
+F=A\land\overline{B}
+$$
+
+## Ответ
+
+$$
+\boxed{F=A\land\overline{B}}
+$$
+
+### Выражение №5
+# Преобразование формулы
+
+## Дано
+
+$$
+F=(\overline{X}\leftrightarrow\overline{Y})\vee(X\land\overline{X})\vee(X\to Y)
+$$
+
+## Решение
 
 
+$$
+F=((\overline{X}\land\overline{Y})\vee(X\land Y))
+\vee(X\land\overline{X})\vee(\overline{X}\vee Y)
+$$
 
-| Результат упрощения | Ответ |
-|---|---|
-| $F_5$ | $\boxed{\neg X\lor Y}$ |
-| Через импликацию | $\boxed{X\to Y}$ |
 
----
+$$
+X\land\overline{X}=0,
+$$
+
+$$
+F=(\overline{X}\land\overline{Y})\vee(X\land Y)\vee\overline{X}\vee Y
+$$
+
+$$
+(\overline{X}\land\overline{Y})\vee\overline{X}=\overline{X}
+$$
+
+$$
+(X\land Y)\vee Y=Y
+$$
+
+$$
+F=\overline{X}\vee Y
+$$
+
+## Ответ
+
+$$
+\boxed{F=\overline{X}\vee Y}
+$$
